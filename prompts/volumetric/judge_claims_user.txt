@@ -1,0 +1,14 @@
+SOURCE MEASUREMENTS (full ground-truth metadata; treat every value here as true):
+{full_facts}
+
+KEY FACTS (indexed; judge omission against THESE only):
+{indexed_key_facts}
+
+REPORT:
+{report}
+
+Task:
+1) Extract each distinct factual claim in REPORT and label each as one of: "supported" (consistent with SOURCE MEASUREMENTS), "distorted" (contradicts SOURCE MEASUREMENTS, e.g. wrong value), or "unsupported" (not derivable from SOURCE MEASUREMENTS).
+2) From KEY FACTS, list indices omitted (not stated) in REPORT.
+Respond with ONLY valid JSON, no markdown, no commentary:
+{"claims":[{"text":"...","label":"supported|distorted|unsupported"}],"omitted_indices":[<int>,...]}

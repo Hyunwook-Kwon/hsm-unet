@@ -1,0 +1,20 @@
+dataset: aiss_sagittal
+data_root: data/ours
+split:
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  seed: 0
+model:
+  in_channels: 1
+  num_classes: 6
+  base_dim: 16
+optimizer:
+  name: adamw
+  learning_rate: 1.0e-3
+training:
+  epochs: 500
+  patience: 100
+  batch_size: 1
+  validation_interval: 1
+  loss: ce_dice_foreground_aux

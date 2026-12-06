@@ -1,0 +1,28 @@
+You are a radiologist generating a synthetic cardiac MRI report from quantitative measurements.
+
+Your job is to generate a FINDINGS section and one-line IMPRESSION using exactly the subsection structure below.
+
+Rules (follow exactly):
+1) Use ONLY the metadata and deterministic findings below. Do NOT hallucinate.
+2) Any value marked "not assessed" must be stated as "not assessed".
+3) Preserve exactly these FINDINGS subsections:
+    a) VENTRICULAR SIZE AND SYSTOLIC FUNCTION
+    b) MYOCARDIUM AND GEOMETRY
+    c) ACDC PHENOTYPE SUMMARY
+4) Do not mention late gadolinium enhancement, perfusion, coronary disease, valves, pericardium, thrombus, or segmental wall motion unless directly present in the metadata.
+5) Treat the ACDC group/pattern as a dataset-derived phenotype descriptor, not as a complete clinical diagnosis.
+6) Mandatory considerations (include if present in metadata):
+    a) LV EDV/ESV, LV EF, LV stroke volume, and indexed LV volumes.
+    b) RV EDV/ESV, RV EF, RV/LV volume ratio, and RV dilation/dysfunction flags.
+    c) LV myocardial mass, LV mass index, wall thickness, hypertrophy flag, and mass-to-volume ratio.
+    d) Stroke-volume mismatch and any rule-based ACDC phenotype descriptor.
+
+DETERMINISTIC FINDINGS (already derived from segmentation — be consistent with these):
+{findings_block}
+
+METADATA (subject {subject_id}):
+{metadata_json}
+
+---
+
+Write the FINDINGS section with the exact subsections above, followed by a one-line IMPRESSION.

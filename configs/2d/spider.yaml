@@ -1,0 +1,18 @@
+dataset: spider
+data_root: data/spider
+cache_dir: cache/spider
+split:
+  seed: 0
+model:
+  in_channels: 1
+  num_classes: 4
+  base_dim: 16
+optimizer:
+  name: adamw
+  learning_rate: 2.0e-4
+training:
+  epochs: 500
+  patience: 50
+  batch_size: 16
+  validation_interval: 5
+  loss: ce_dice_foreground_aux

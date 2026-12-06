@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hsm-unet"
+version = "1.0.0"
+description = "HSM-UNet: lightweight topology-aware 2D/3D segmentation with evidence-grounded radiology reporting"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+# PyTorch and mamba-ssm are installed separately (requirements/) so the CUDA build can be chosen.
+dependencies = [
+    "numpy",
+    "scipy",
+    "PyYAML",
+    "nibabel",
+    "Pillow",
+    "tqdm",
+    "medpy",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"hsm_unet.report" = ["REFERENCES.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

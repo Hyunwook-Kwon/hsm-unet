@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the thesis below."
+title: "HSM-UNet: Lightweight Topology-Aware Segmentation for Traceable, Evidence-Grounded Radiology Reporting"
+type: software
+authors:
+  - family-names: "Kwon"
+    given-names: "Hyunwook"
+    affiliation: "Department of Artificial Intelligence and Data Science, Sejong University"
+license: "Apache-2.0"
+keywords:
+  - medical image segmentation
+  - state-space model
+  - quantitative imaging
+  - grounded report generation
+  - lumbar spine MRI
+preferred-citation:
+  type: thesis
+  title: "HSM-UNet: Lightweight Topology-Aware Segmentation for Traceable, Evidence-Grounded Radiology Reporting"
+  authors:
+    - family-names: "Kwon"
+      given-names: "Hyunwook"
+  thesis-type: "Master's thesis"
+  institution:
+    name: "Sejong University"
+  year: 2027
+references:
+  - type: conference-paper
+    title: "HSM-UNet: Ultra-Lightweight Topology-Aware 3D Medical Segmentation with Grounded Reporting"
+    authors:
+      - family-names: "Kwon"
+        given-names: "Hyunwook"
+      - family-names: "Raza"
+        given-names: "Mukhlis"
+      - family-names: "Abdulmahmod"
+        given-names: "Osamah F."
+      - family-names: "Habib"
+        given-names: "Afnan"
+      - family-names: "Gu"
+        given-names: "Yeong Hyeon"
+      - family-names: "Al-antari"
+        given-names: "Mugahed A."
+    collection-title: "2026 IEEE-EMBS International Conference on Biomedical and Health Informatics (BHI)"
+    year: 2026

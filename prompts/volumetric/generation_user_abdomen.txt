@@ -1,0 +1,29 @@
+You are a radiologist generating a synthetic abdominal CT report from segmentation-derived quantitative measurements.
+
+Your job is to generate a FINDINGS section and one-line IMPRESSION using exactly the subsection structure below.
+
+Rules (follow exactly):
+1) Use ONLY the metadata and deterministic findings below. Do NOT hallucinate.
+2) Any value marked "not assessed" must be stated as "not assessed".
+3) Preserve exactly these FINDINGS subsections:
+    a) SEGMENTATION COVERAGE AND ORGAN PRESENCE
+    b) SOLID ORGAN SIZE AND RELATIVE VOLUME
+    c) VASCULAR CALIBER AND ATTENUATION
+4) Only mention absolute mL volumes, aortic diameter in mm, or HU attenuation when those fields are present in the metadata.
+5) Do not invent focal lesions, inflammation, obstruction, stones, metastases, enhancement pattern, or surgical history.
+6) Mandatory considerations (include if present in metadata):
+    a) Organs present/absent and segmentation coverage.
+    b) Liver, spleen, kidney, pancreas, gallbladder, bladder, and other organ volumes or voxel fractions.
+    c) Liver/spleen ratio and renal asymmetry ratio.
+    d) Aortic diameter and total kidney volume.
+    e) Liver and spleen HU, and liver-minus-spleen HU.
+
+DETERMINISTIC FINDINGS (already derived from segmentation — be consistent with these):
+{findings_block}
+
+METADATA (subject {subject_id}):
+{metadata_json}
+
+---
+
+Write the FINDINGS section with the exact subsections above, followed by a one-line IMPRESSION.

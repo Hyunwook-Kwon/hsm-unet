@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Environments
+.venv*/
+venv*/
+.env
+.env.*
+!.env.example
+
+# Data, splits, and run outputs (never committed)
+/data/
+/outputs/
+/artifacts/
+/logs/
+
+# Model weights / checkpoints (not distributed)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# OS / editor
+.DS_Store
+*.swp

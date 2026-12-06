@@ -1,0 +1,20 @@
+SOURCE FACTS (treat as ground truth):
+$facts
+
+SYNTHETIC REPORT:
+$report
+
+A numeric value counts as correctly reflected if it is within +/-15% of the source value (or the correct band for disc height and canal diameter).
+Score each fidelity axis in [0,1] (higher is better): finding, severity, anatomical, clinical_plausibility.
+Count each error type (integer): unsupported_finding, omission, contradiction.
+Report denominators: n_source_key_fields (count of SOURCE FACTS lines), n_report_claims (distinct factual claims in the report).
+Set critical_error (true/false) and error_type one of: structure_false_negative, level_count_error, level_misattribution, height_band_inversion, canal_band_inversion, none.
+Axis definitions (lumbar spine MRI, mid-sagittal slice):
+ finding = structure presence states, the number of assessed disc levels, structure areas, per-level disc mean and relative heights, and canal anteroposterior diameters correctly reflected.
+ severity = per-level disc height bands (reduced or preserved), the count of discs with reduced relative height, and canal anteroposterior bands (below 10 mm, 10 to <12 mm, 12 mm or more) preserved.
+ anatomical = structures and disc levels attributed correctly, with no disc, vertebra, canal, or sacrum confusion and no level shift.
+ clinical_plausibility = sentences read as natural spine MRI radiology prose.
+Critical errors: structure_false_negative = a source-present vertebra, disc, canal, or sacrum class reported absent or not assessed; level_count_error = the reported number of assessed disc levels differs from the source; level_misattribution = values reported under the wrong disc level; height_band_inversion = a disc level reported reduced when the source is preserved, or preserved when the source is reduced; canal_band_inversion = a canal level placed on the wrong side of the 10 mm threshold.
+Critical-error rules: omitting a source fact is an omission error and never by itself a critical error. level_count_error applies only when the report states or lists a number of disc levels different from the source (for example six levels when the source has five). canal_band_inversion applies only when the source value and the reported value fall on opposite sides of 10 mm (for example source 9.6 mm reported as 10.4 mm, or the reverse); a disagreement between 10 to <12 mm and 12 mm or more is a severity error but not critical. height_band_inversion applies when a level's reported band, or the band implied by its reported relative height with the 0.75 threshold, differs from the source band.
+Return JSON only with exactly this shape:
+{"fidelity":{"finding":0.0,"severity":0.0,"anatomical":0.0,"clinical_plausibility":0.0},"errors":{"unsupported_finding":0,"omission":0,"contradiction":0},"denominators":{"n_source_key_fields":0,"n_report_claims":0},"critical_error":false,"error_type":null,"reason":"..."}

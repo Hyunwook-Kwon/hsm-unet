@@ -1,0 +1,18 @@
+SOURCE FACTS (treat as ground truth):
+{bulleted_facts}
+
+SYNTHETIC REPORT:
+{report}
+
+A numeric value (volume, ratio, or shift) counts as correctly reflected if it is within +/-{tol_pct}% of the SOURCE value; rounding and paraphrase are acceptable.
+Score each fidelity axis in [0,1] (higher is better): finding, severity, anatomical, clinical_plausibility.
+Count each error type (integer): unsupported_finding, omission, contradiction.
+Report denominators: n_source_key_fields (count of SOURCE FACTS lines), n_report_claims (distinct factual claims in the report).
+Set critical_error (true/false) and error_type one of: false_negative, false_positive, laterality_inversion, severity_inversion, midline_missed, location_error, none.
+Axis definitions (brain MRI):
+ finding = tumor presence and WT/TC/ET/NC/ED volumes correctly reflected (within tolerance).
+ severity = enhancement/necrosis/edema ratios and midline-shift magnitude preserved (within tolerance).
+ anatomical = anatomical location/laterality correct.
+ clinical_plausibility = sentences read as natural radiology prose.
+Return JSON only with exactly this shape:
+{"fidelity":{"finding":0.0,"severity":0.0,"anatomical":0.0,"clinical_plausibility":0.0},"errors":{"unsupported_finding":0,"omission":0,"contradiction":0},"denominators":{"n_source_key_fields":0,"n_report_claims":0},"critical_error":false,"error_type":"none","reason":"..."}

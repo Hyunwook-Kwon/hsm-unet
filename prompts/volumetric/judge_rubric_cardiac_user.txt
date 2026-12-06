@@ -1,0 +1,19 @@
+SOURCE FACTS (treat as ground truth):
+{bulleted_facts}
+
+SYNTHETIC REPORT:
+{report}
+
+A numeric value counts as correctly reflected if it is within +/-{tol_pct}% of the source value (or the correct qualitative band for EF/phenotype).
+Score each fidelity axis in [0,1] (higher is better): finding, severity, anatomical, clinical_plausibility.
+Count each error type (integer): unsupported_finding, omission, contradiction.
+Report denominators: n_source_key_fields (count of SOURCE FACTS lines), n_report_claims (distinct factual claims in the report).
+Set critical_error (true/false) and error_type one of: ef_severity_inversion, phenotype_inversion, chamber_confusion, false_negative, none.
+Axis definitions (cardiac MRI / ACDC):
+ finding = LV/RV EDV/ESV/SV, LV myocardial mass and indexed values correctly reflected (within tolerance).
+ severity = LV_EF/RV_EF magnitudes and abnormal bands preserved, and ACDC phenotype (NOR/MINF/DCM/HCM/abnormal-RV) consistent.
+ anatomical = chambers attributed correctly (no RV/MYO/LV confusion or swap).
+ clinical_plausibility = sentences read as natural cardiac MRI radiology prose.
+Critical errors: ef_severity_inversion = low EF reported as normal (or vice versa); phenotype_inversion = phenotype flipped (e.g. DCM<->HCM); chamber_confusion = RV and LV values swapped; false_negative = an abnormal_RV=true case reported as normal RV.
+Return JSON only with exactly this shape:
+{"fidelity":{"finding":0.0,"severity":0.0,"anatomical":0.0,"clinical_plausibility":0.0},"errors":{"unsupported_finding":0,"omission":0,"contradiction":0},"denominators":{"n_source_key_fields":0,"n_report_claims":0},"critical_error":false,"error_type":null,"reason":"..."}

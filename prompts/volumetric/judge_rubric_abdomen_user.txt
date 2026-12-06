@@ -1,0 +1,19 @@
+SOURCE FACTS (treat as ground truth):
+{bulleted_facts}
+
+SYNTHETIC REPORT:
+{report}
+
+A numeric value counts as correctly reflected if it is within +/-{tol_pct}% of the source value (or the correct qualitative band for HU/diameter).
+Score each fidelity axis in [0,1] (higher is better): finding, severity, anatomical, clinical_plausibility.
+Count each error type (integer): unsupported_finding, omission, contradiction.
+Report denominators: n_source_key_fields (count of SOURCE FACTS lines), n_report_claims (distinct factual claims in the report).
+Set critical_error (true/false) and error_type one of: organ_false_negative, organ_swap, hu_severity_inversion, aorta_diam_gross_error, none.
+Axis definitions (abdomen CT / AMOS22):
+ finding = organ presence/coverage, solid-organ and total-kidney volumes, aorta max diameter, liver/spleen mean HU correctly reflected (within tolerance).
+ severity = HU-based bands (low liver HU = steatosis), aorta diameter band (aneurysm threshold ~30mm), liver-minus-spleen HU sign/magnitude preserved.
+ anatomical = organs attributed correctly (no liver/spleen/kidney/aorta confusion or mislabel).
+ clinical_plausibility = sentences read as natural abdominal CT radiology prose.
+Critical errors: organ_false_negative = a present organ reported absent; organ_swap = organ identities swapped (e.g. liver<->spleen); hu_severity_inversion = HU-based severity flipped; aorta_diam_gross_error = aorta diameter crosses aneurysm threshold in the wrong direction.
+Return JSON only with exactly this shape:
+{"fidelity":{"finding":0.0,"severity":0.0,"anatomical":0.0,"clinical_plausibility":0.0},"errors":{"unsupported_finding":0,"omission":0,"contradiction":0},"denominators":{"n_source_key_fields":0,"n_report_claims":0},"critical_error":false,"error_type":null,"reason":"..."}
